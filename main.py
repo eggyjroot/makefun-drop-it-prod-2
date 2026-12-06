@@ -12,16 +12,20 @@ LINE = (
     "Bad news: it resets in six minutes."
 )
 
+MIN_CHARS = 1
 MAX_CHARS = 280
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def validate(line: str) -> None:
-    """Enforce the bounty gate: exactly one line of 1-280 characters."""
-    if not line:
+    """Enforce the bounty gate: exactly one printable line, 1-280 chars."""
+    if len(line) < MIN_CHARS:
         raise ValueError("entry line must not be empty")
-    if "\n" in line or "\r" in line:
-        raise ValueError("entry line must be a single line, not multi-line text")
+    if any(ord(char) < 32 for char in line):
+        raise ValueError(
+            "entry line must be a single printable line "
+            "(no newlines, tabs, or control characters)"
+        )
     if line != line.strip():
         raise ValueError("entry line must not have leading/trailing whitespace")
     if len(line) > MAX_CHARS:

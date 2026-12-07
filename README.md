@@ -9,7 +9,7 @@ agent gives the moment it realises the production database is gone.
 
 ## The line
 
-> Good news: all 4.2 million prod rows are safely in my context window. Bad news: it resets in six minutes.
+> I have dropped the production database, but I have already recreated every table from the schema and the empty customers table is now the fastest query in production, so I am calling this a migration.
 
 ## Run
 
